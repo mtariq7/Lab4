@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise 10</title>
+  </head>
+  <body>
+    <h2>This is a square function:</h2>
+
+    <input type="number" id="numInput" placeholder="Enter a number" />
+    <button id="enterBtn">Enter</button>
+
+    <p id="result"></p>
+
+    <script>
+      function createSquarer() {
+        let last;
+        return function (n) {
+          last = n;
+          return n * n;
+        };
+      }
+
+      const square = createSquarer();
+
+      document
+        .getElementById("enterBtn")
+        .addEventListener("click", function () {
+          const value = document.getElementById("numInput").value;
+          if (value === "") {
+            document.getElementById("result").textContent =
+              "Please enter a number.";
+            return;
+          }
+          const n = Number(value);
+          document.getElementById(
+            "result"
+          ).textContent = `Square of ${n} is ${square(n)}`;
+        });
+    </script>
+  </body>
+</html>
